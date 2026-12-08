@@ -137,6 +137,25 @@ class ModeTests(unittest.TestCase):
         self.assertEqual(modes.load(self.library)[0], before)
         self.assertEqual(json.loads(path.read_text()), config)
 
+    def test_upgrade_adds_effort_mapping_without_changing_model_ids(self):
+        config = desktop.render(str(self.gh))
+        previous = json.loads(json.dumps(config))
+        for model in previous["inferenceModels"][:3]:
+            model.pop("behavesAs")
+        self.seed()
+        with patch.object(desktop, "render", return_value=previous):
+            self.change()
+        before, _ = modes.load(self.library)
+        self.change()
+        after, _ = modes.load(self.library)
+        self.assertEqual(after, before)
+        installed = json.loads((self.library / (after["appliedId"] + ".json")).read_text())
+        self.assertEqual(installed, config)
+        for model, old in zip(installed["inferenceModels"][:3], previous["inferenceModels"][:3], strict=True):
+            self.assertEqual(model["name"], old["name"])
+            self.assertEqual(model["behavesAs"], old["name"].replace("5.5", "5-5"))
+        self.assertNotIn("defaultModelEffort", installed)
+
     def test_uninstall_preserves_new_foreign_entries(self):
         self.change()
         meta, _ = modes.load(self.library)

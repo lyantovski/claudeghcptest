@@ -23,6 +23,8 @@ Use `./install --dry-run` to preview changes or `./install --help` for options. 
 
 **The model picker** offers Opus 5.5, Sonnet 5.5, Haiku 5.5, Sonnet 5, and Haiku 4.5. The list is explicit because Copilot's Anthropic-style model discovery endpoint returns 404. All five IDs passed direct Messages API checks; an isolated Desktop conversation completed with Opus 5.5.
 
+**Effort controls are enabled by default** for the three 5.5 models through `behavesAs` mappings. Open the model menu in a chat and choose **Effort** to select an available level. No fixed effort or maximum is imposed. See [effort selection and before/after screenshots](docs/guide.md#effort-selection).
+
 **GitHub MCP** connects to the read-only endpoint with a runtime headers helper and the `web_search` toolset. The Desktop connection and a direct web-search tool call passed. A web-search call initiated by a Desktop conversation has not yet been observed. See [test results](docs/validation.md) for the distinction between Desktop checks and direct API probes.
 
 ## Claude Code tab commands

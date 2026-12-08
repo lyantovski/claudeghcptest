@@ -80,10 +80,14 @@ class DesktopTests(unittest.TestCase):
         self.assertEqual(config["inferenceCredentialHelperArgs"], ["auth", "token", "--hostname", "github.com"])
         self.assertFalse(config["modelDiscoveryEnabled"])
         self.assertTrue(config["disableDeepLinkRegistration"])
+        self.assertNotIn("defaultModelEffort", config)
+        self.assertNotIn("alwaysStartWithDefaultModel", config)
         models = config["inferenceModels"]
         self.assertEqual(models[3:], ["claude-sonnet-5", "claude-haiku-4.5"])
         for entry, tier in zip(models[:3], ("opus", "sonnet", "haiku"), strict=True):
             self.assertEqual(entry["name"], f"claude-{tier}-5.5")
+            self.assertEqual(entry["behavesAs"], f"claude-{tier}-5-5")
+            self.assertNotIn("maxEffort", entry)
             self.assertEqual(entry["anthropicFamilyTier"], tier)
             self.assertIs(entry["isFamilyDefault"], True)
         for path in (config["inferenceCredentialHelper"], config["managedMcpServers"][0]["headersHelper"]):
