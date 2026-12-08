@@ -78,6 +78,32 @@ Provider discovery is disabled because Copilot's Anthropic-style `/v1/models` en
 
 All five IDs passed direct Messages requests. Desktop Chat was checked with Opus; Desktop Code turns completed with Opus, Haiku and Sonnet 5.5. Availability depends on your account and can change.
 
+### Effort selection
+
+The default template maps each Copilot 5.5 ID to its corresponding Claude model using [`behavesAs`](https://claude.com/docs/third-party/claude-desktop/models). Both `./install` and `./install --isolated` render these mappings automatically:
+
+| Copilot request ID (`name`) | Claude model behind this ID (`behavesAs`) |
+| --- | --- |
+| `claude-opus-5.5` | `claude-opus-5-5` |
+| `claude-sonnet-5.5` | `claude-sonnet-5-5` |
+| `claude-haiku-5.5` | `claude-haiku-5-5` |
+
+The dotted request IDs stay unchanged. The mapping tells Desktop which model capabilities and effort controls to display. It does not change credentials or route requests to a different provider.
+
+After installation, open a chat, click the model menu and choose **Effort**. Select an available level there; you can change it during the same conversation. If Desktop asks to confirm the change because it must reread conversation history, review that prompt. Available levels depend on the mapped model and Desktop's catalog. The tested Opus menu offered Low, Medium (Recommended), High, Extra and Max.
+
+This enables the selector by default, **not a fixed effort level**. The template leaves `defaultModelEffort`, `maxEffort` and `alwaysStartWithDefaultModel` unset. You do not need to edit configuration every time you change effort.
+
+For an existing installer-managed configuration, quit the relevant Desktop instance and rerun its original install command. A default install updates its owned entry; isolated installation creates and selects a new entry. If you customized the installed JSON, follow the installer's backup/recovery guidance instead of forcing an overwrite.
+
+**Before — recreated prior configuration:** “Claude model behind this ID” was empty. The grey example is placeholder text, not a saved mapping. This screenshot reconstructs the earlier state; it is not a historical capture.
+
+![Before: empty Claude model mapping](images/effort-before.png)
+
+**After — configured mapping:** the Opus entry explicitly maps to `claude-opus-5-5`. “Max effort” stays empty, leaving the choice available in chat.
+
+![After: Opus mapped to Claude's model capabilities](images/effort-after.png)
+
 ### Claude Code tab commands
 
 Open **Code**, choose a local working folder, and start a conversation. The [model configuration](https://claude.com/docs/third-party/claude-desktop/models) assigns each 5.5 ID its `anthropicFamilyTier` and marks it `isFamilyDefault`. The first entry remains Opus. With these pins configured, the headless lab observed Haiku handling session title generation and some WebFetch requests. You don't need to edit global Claude Code settings.

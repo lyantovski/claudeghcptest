@@ -8,9 +8,9 @@
   "inferenceCredentialHelperTtlSec": 3600,
   "inferenceCredentialHelperTimeoutSec": 60,
   "inferenceModels": [
-    {"name": "claude-opus-5.5", "anthropicFamilyTier": "opus", "isFamilyDefault": true},
-    {"name": "claude-sonnet-5.5", "anthropicFamilyTier": "sonnet", "isFamilyDefault": true},
-    {"name": "claude-haiku-5.5", "anthropicFamilyTier": "haiku", "isFamilyDefault": true},
+    {"name": "claude-opus-5.5", "anthropicFamilyTier": "opus", "isFamilyDefault": true, "behavesAs": "claude-opus-5-5"},
+    {"name": "claude-sonnet-5.5", "anthropicFamilyTier": "sonnet", "isFamilyDefault": true, "behavesAs": "claude-sonnet-5-5"},
+    {"name": "claude-haiku-5.5", "anthropicFamilyTier": "haiku", "isFamilyDefault": true, "behavesAs": "claude-haiku-5-5"},
     "claude-sonnet-5",
     "claude-haiku-4.5"
   ],

@@ -2,6 +2,23 @@
 
 The configuration was live-tested on **macOS with Claude Desktop 6.28899.6** and embedded Claude Code **2.1.330**. This record summarizes results without publishing local profiles, account details, machine paths, process IDs, or raw diagnostic captures.
 
+## Default effort controls — December 8, 2026
+
+Validated on **macOS with Claude Desktop 18.35363.2**, using the modified repository installer and a fresh isolated profile. No manual changes were made to the installed model configuration.
+
+| Check | Result |
+| --- | --- |
+| `./install --isolated` with fresh temporary HOME/profile and existing GitHub authentication | Passed; selected configuration contained all three `behavesAs` mappings and unchanged Copilot request IDs. |
+| Desktop first-run setup | Gateway welcome screen led to a new chat with Opus 5.5 and Medium displayed. |
+| Opus, Sonnet and Haiku 5.5 effort menus | Each offered Low, Medium (Recommended), High, Extra and Max in this Desktop catalog. |
+| Opus Low, then High in the same chat | Low returned `391` for 23 × 17; after confirming the effort change, High returned `377` for 29 × 13. The saved session retained the dotted Opus ID and `effortOverride: high`. |
+| `./install --sandbox-home` and `./uninstall --sandbox-home` | Passed in a separate temporary HOME; all mappings installed, then the seeded foreign entry, metadata, selected ID and file inventory were restored. |
+| Offline regression suite | **37 tests passed**, including upgrade from the previous tier-object configuration under the same UUID. |
+
+These checks establish visible effort selection and successful Desktop responses after switching. They do not measure reasoning quality, provider token budgets, latency or billing, or prove how the provider internally applies effort. Sonnet and Haiku menus were checked; new inference turns at each effort level for those models were not run. The repository has a command-line installer, followed by Desktop's gateway welcome screen, rather than a separate graphical installer wizard.
+
+The [before/after configuration screenshots](guide.md#effort-selection) show the same mapping tested here. The “before” view is explicitly a recreation of the prior empty field. Existing normal and Copilot profiles were reopened after the temporary test instance was closed.
+
 ## Results
 
 | Check | Result | What establishes it |
@@ -16,7 +33,7 @@ The configuration was live-tested on **macOS with Claude Desktop 6.28899.6** and
 | Direct MCP web search | Passed | A direct `web_search` call using the same helper/static headers returned HTTP 200 and search results. |
 | Desktop-initiated web search | Not yet observed | Connection and direct-tool evidence do not prove tool invocation from a Desktop conversation. |
 | Credential storage | Passed within checked scope | No runtime token was found in repository files or installed configLibrary JSON. This was not a scan of every application file or log. |
-| Offline regression suite | Passed | **36 tests** pass, including upgrading a managed string-only model list to tier objects under the same UUID. |
+| Offline regression suite | Passed | **37 tests** pass, including upgrading a managed string-only model list to tier objects under the same UUID. |
 | Default-mode sandbox installation | Passed | HOME-scoped default target; private backup; foreign metadata preserved; uninstall restored the original selector and library inventory. |
 | Default-mode sandbox startup | Passed | A base `--user-data-dir` without `-3p` activated the sibling third-party library, GHCP inference host and GitHub headers-helper MCP connection. |
 | Default-mode sandbox picker log | Not observed | The fresh profile stayed on its welcome screen without UI input; identical `inferenceModels` configuration produced `picker = 5` in the isolated-mode validation. |
@@ -101,7 +118,7 @@ From the checkout:
 python3 -B -m unittest discover -s tests -v
 ```
 
-The **36 tests** cover rendered JSON and model-family defaults, upgrade of a managed model list, absolute helper paths, MCP output/error handling, default target resolution, alternate/renamed main-app paths, Helper-only and isolated process rows, ambiguous profile arguments, MDM refusal, private backups, metadata merge and idempotency, uninstall with foreign entries/fields and later selections, deleted previous targets, absent libraries/selectors, dry-run, symlinks, per-publication snapshot checks, isolated compatibility, exact stop selection, token-pattern scanning, credential preflight, private JSON writes, complete state/provenance validation, failure cleanup, staged backup failures, interrupted install/removal recovery, fsync ordering, test-only HOME gating, and Desktop/Code I/O tripwires.
+The **37 tests** cover rendered JSON and model-family defaults and effort mappings, upgrades of managed model lists, absolute helper paths, MCP output/error handling, default target resolution, alternate/renamed main-app paths, Helper-only and isolated process rows, ambiguous profile arguments, MDM refusal, private backups, metadata merge and idempotency, uninstall with foreign entries/fields and later selections, deleted previous targets, absent libraries/selectors, dry-run, symlinks, per-publication snapshot checks, isolated compatibility, exact stop selection, token-pattern scanning, credential preflight, private JSON writes, complete state/provenance validation, failure cleanup, staged backup failures, interrupted install/removal recovery, fsync ordering, test-only HOME gating, and Desktop/Code I/O tripwires.
 
 Each test sets a temporary HOME before home-relative operations. Subprocesses receive explicit sanitized environments without inherited credential/configuration overrides. A fake `gh` handles authentication-related tests. The test-only Python audit tripwire rejects real Claude profile I/O and real `~/.claude` / `~/.claude.json` access in the main test process and Python children, for lexical paths and resolved aliases; rejection is tested without opening protected files. This is not an OS sandbox and does not contain arbitrary native/shell children. Stop tests mock signaling rather than operating on running apps. Fault injection verifies recoverability and synchronization call order, not power-loss or hardware durability.
 
